@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Letterboxd Stats</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🎬 Letterboxd Stats</h1>
+  <p class="subtitle">Statistiques de visionnage d'un compte Letterboxd public</p>
+</header>
+
+<main>
+  <section class="card" id="input-card">
+    <div class="tabs">
+      <button class="tab active" data-mode="username" id="tab-username">Par pseudo</button>
+      <button class="tab" data-mode="csv" id="tab-csv">Import CSV (complet)</button>
+    </div>
+
+    <div id="pane-username" class="pane">
+      <form id="username-form">
+        <label for="username">Pseudo Letterboxd</label>
+        <div class="row">
+          <input type="text" id="username" placeholder="ex. dave" autocomplete="off" spellcheck="false">
+          <button type="submit" class="btn" id="btn-username">Analyser</button>
+        </div>
+      </form>
+      <p class="hint">
+        ⚠️ Les pages de profil Letterboxd sont protégées contre l'accès automatisé : ce mode n'analyse que
+        les <strong>~20 derniers films du journal</strong> (flux RSS public). Pour des statistiques sur
+        <strong>tous</strong> les films vus/notés, utilisez l'onglet « Import CSV ».
+      </p>
+    </div>
+
+    <div id="pane-csv" class="pane hidden">
+      <form id="csv-form">
+        <label for="csv-file">Fichier d'export Letterboxd (watched.csv, ratings.csv, diary.csv…)</label>
+        <div class="row">
+          <input type="file" id="csv-file" accept=".csv,text/csv">
+          <button type="submit" class="btn" id="btn-csv" disabled>Analyser</button>
+        </div>
+      </form>
+      <p class="hint">
+        📥 Sur Letterboxd : <strong>Réglages → Importer / Exporter → Exporter</strong>. Le ZIP contient vos fichiers
+        CSV. Déposez <code>watched.csv</code> (tous les films vus) ou <code>ratings.csv</code> (films notés).
+        Le fichier reste sur votre machine, rien n'est envoyé ailleurs que vers les pages publiques Letterboxd.
+      </p>
+    </div>
+  </section>
+
+  <section class="card hidden" id="progress-card">
+    <div class="progress-head">
+      <span id="progress-label">Analyse en cours…</span>
+      <span id="progress-count">0 / 0</span>
+    </div>
+    <div class="progress-bar"><div id="progress-fill"></div></div>
+    <div class="center"><button class="btn btn-secondary hidden" id="btn-cancel">Annuler</button></div>
+    <p class="hint hidden" id="progress-note"></p>
+  </section>
+
+  <section class="card hidden" id="error-card">
+    <p id="error-message"></p>
+  </section>
+
+  <section id="results" class="hidden">
+    <div class="card hero">
+      <h2 id="results-title"></h2>
+      <p id="results-subtitle" class="hint"></p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-value" id="stat-films"></div>
+          <div class="hero-label">films analysés</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-value" id="stat-year"></div>
+          <div class="hero-label">année moyenne des films</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-value" id="stat-rating"></div>
+          <div class="hero-label">note Letterboxd moyenne</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-value" id="stat-genre"></div>
+          <div class="hero-label">genre le plus regardé</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>🎭 Top 10 acteurs</h3>
+        <ol id="top-actors" class="top-list"></ol>
+      </div>
+      <div class="card">
+        <h3>🎬 Top 10 réalisateurs</h3>
+        <ol id="top-directors" class="top-list"></ol>
+      </div>
+      <div class="card">
+        <h3>📚 Top genres</h3>
+        <ol id="top-genres" class="top-list"></ol>
+      </div>
+      <div class="card">
+        <h3>⭐ Notes Letterboxd</h3>
+        <ol id="top-ratings" class="top-list"></ol>
+        <p class="hint">Moyenne des notes de la communauté Letterboxd pour les films que vous regardez (pas vos propres notes).</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Site statique sans serveur : les données sont récupérées depuis les pages publiques de Letterboxd via des relais CORS gratuits, et mises en cache dans votre navigateur.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
